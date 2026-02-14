@@ -1,0 +1,43 @@
+<div class="overlay" (click)="onCancel()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h2>{{ todo ? 'Modifier' : 'Nouveau' }} TODO</h2>
+    <form (ngSubmit)="onSubmit()">
+      <div class="field">
+        <label for="title">Titre *</label>
+        <input
+          id="title"
+          type="text"
+          [(ngModel)]="form.title"
+          name="title"
+          placeholder="Titre du TODO"
+          required
+          maxlength="255">
+      </div>
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          [(ngModel)]="form.description"
+          name="description"
+          placeholder="Description (optionnelle)"
+          rows="3"
+          maxlength="1000">
+        </textarea>
+      </div>
+      @if (todo) {
+        <div class="field checkbox-field">
+          <label>
+            <input type="checkbox" [(ngModel)]="form.completed" name="completed">
+            Terminé
+          </label>
+        </div>
+      }
+      <div class="form-actions">
+        <button type="button" class="btn btn-cancel" (click)="onCancel()">Annuler</button>
+        <button type="submit" class="btn btn-save" [disabled]="submitting || !form.title.trim()">
+          {{ submitting ? 'Enregistrement...' : (todo ? 'Modifier' : 'Créer') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

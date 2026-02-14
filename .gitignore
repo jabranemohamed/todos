@@ -1,0 +1,24 @@
+# Backend
+todos-back/target/
+todos-back/*.jar
+todos-back/.mvn/
+
+# Frontend
+todos-front/node_modules/
+todos-front/dist/
+todos-front/.angular/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+*.log

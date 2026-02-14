@@ -1,0 +1,21 @@
+# ============================================================
+# Render.com - Configuration de déploiement gratuit
+# https://render.com
+#
+# Pour déployer:
+# 1. Créer un compte sur https://render.com
+# 2. Connecter votre repo GitHub
+# 3. Créer un "Web Service" → Docker
+# 4. Le service sera accessible sur https://<service-name>.onrender.com
+# ============================================================
+
+services:
+  - type: web
+    name: todos-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx256m"
+    healthCheckPath: /actuator/health

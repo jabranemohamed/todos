@@ -1,0 +1,89 @@
+<div class="container">
+  <header class="header">
+    <h1>Mes TODOs</h1>
+    <button class="btn btn-primary" (click)="openCreateForm()">+ Nouveau TODO</button>
+  </header>
+
+  <div class="stats">
+    <span>{{ totalElements }} TODO(s) au total</span>
+    <span>Page {{ currentPage + 1 }} / {{ totalPages || 1 }}</span>
+  </div>
+
+  @if (loading) {
+    <div class="loading">Chargement...</div>
+  }
+
+  @if (showForm) {
+    <app-todo-form
+      [todo]="editingTodo"
+      (saved)="onSaved()"
+      (cancelled)="closeForm()">
+    </app-todo-form>
+  }
+
+  <div class="todo-grid">
+    @for (todo of todos; track todo.id) {
+      <div class="todo-card" [class.completed]="todo.completed">
+        <div class="todo-header">
+          <input
+            type="checkbox"
+            [checked]="todo.completed"
+            (change)="toggleComplete(todo)"
+            class="checkbox">
+          <h3 [class.done]="todo.completed">{{ todo.title }}</h3>
+        </div>
+        @if (todo.description) {
+          <p class="description">{{ todo.description }}</p>
+        }
+        <div class="todo-footer">
+          <small class="date">{{ todo.createdAt | date:'dd/MM/yyyy HH:mm' }}</small>
+          <div class="actions">
+            <button class="btn btn-sm btn-edit" (click)="openEditForm(todo)">Modifier</button>
+            <button class="btn btn-sm btn-delete" (click)="deleteTodo(todo.id)">Supprimer</button>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      @if (!loading) {
+        <div class="empty">Aucun TODO. Créez-en un !</div>
+      }
+    }
+  </div>
+
+  @if (totalPages > 1) {
+    <nav class="pagination">
+      <button
+        class="btn btn-page"
+        [disabled]="currentPage === 0"
+        (click)="onPageChange(0)">
+        &laquo;
+      </button>
+      <button
+        class="btn btn-page"
+        [disabled]="currentPage === 0"
+        (click)="onPageChange(currentPage - 1)">
+        &lsaquo;
+      </button>
+      @for (p of pages; track p) {
+        <button
+          class="btn btn-page"
+          [class.active]="p === currentPage"
+          (click)="onPageChange(p)">
+          {{ p + 1 }}
+        </button>
+      }
+      <button
+        class="btn btn-page"
+        [disabled]="currentPage === totalPages - 1"
+        (click)="onPageChange(currentPage + 1)">
+        &rsaquo;
+      </button>
+      <button
+        class="btn btn-page"
+        [disabled]="currentPage === totalPages - 1"
+        (click)="onPageChange(totalPages - 1)">
+        &raquo;
+      </button>
+    </nav>
+  }
+</div>
